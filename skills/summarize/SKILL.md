@@ -20,23 +20,25 @@ they recognize it instantly.
 
 ```
 📌 <the problem, one line>
-<status emoji> <status label>
 
-✅ Done
-- ...
+**Status:** <status emoji> <status label>
 
-👉 Next
+**Done**
+- ✅ ...
+- ✅ ...
+
+**Next steps**
 - ... (recommended)
 - ...
 
-👀 Your turn
+**Your turn** 👀
 1. ...
 - ...?
 ```
 
-Output exactly this and nothing else: no preamble, no closing line. Leave out a
-section (header included) when it has nothing in it. 📌 and the status are
-always there.
+Output exactly this as rendered markdown (not in a code block) and nothing
+else: no preamble, no closing line. Leave out a section (header included) when
+it has nothing in it. 📌 and the status are always there.
 
 ### 📌 Problem
 
@@ -60,20 +62,20 @@ Pick one:
 Picking between 🟠 and 🔴: is there an agreed plan? Then 🟠, even if no code has
 changed yet. Waiting on a user answer that decides the plan is 🔴.
 
-### ✅ Done
+### Done
 
-What was decided or fixed, a few short bullets. Decisions count as much as
+What was decided or fixed, a few short bullets, each starting with ✅. Decisions count as much as
 code changes ("Decided to keep the old API, deprecate later"). Outcomes, not
 process: no "read the file", "ran the tests", "investigated X". Skip file
 paths and function names unless the user needs them to find the change.
 
-### 👉 Next
+### Next steps
 
 A few short options for the next step. Mark the one(s) you'd do with
 `(recommended)` at the end. If there's only one sensible next step, list just
 that one.
 
-### 👀 Your turn
+### Your turn 👀
 
 What only the user can do, in two parts:
 
@@ -91,9 +93,9 @@ What only the user can do, in two parts:
   when they want more.
 - **From the transcript only.** Don't run tools, re-read files, or check git
   to "refresh" the picture. If the transcript was compacted and something is
-  unclear, say so in 👀 rather than guessing.
+  unclear, say so in Your turn rather than guessing.
 - **Current state, not history.** If the plan changed halfway, report the
-  plan as it stands now. Abandoned approaches only appear in ✅ as a decision
+  plan as it stands now. Abandoned approaches only appear in Done as a decision
   ("Dropped the polling approach").
 - **Fresh session:** if nothing has happened yet, just say so in one line.
 
@@ -101,18 +103,19 @@ What only the user can do, in two parts:
 
 ```
 📌 Reconnect drops pending ops after the socket reopens
-🟢 Ready for review
 
-✅ Done
-- Fixed: reconnect now waits for pending ops to flush first
-- Added a regression test, all tests pass
-- Decided not to touch the presence heartbeat (same pattern, unlikely to hit)
+**Status:** 🟢 Ready for review
 
-👉 Next
+**Done**
+- ✅ Fixed: reconnect now waits for pending ops to flush first
+- ✅ Added a regression test, all tests pass
+- ✅ Decided not to touch the presence heartbeat (same pattern, unlikely to hit)
+
+**Next steps**
 - Add a changelog entry (recommended)
 - File a ticket for the heartbeat variant
 
-👀 Your turn
+**Your turn** 👀
 1. Run `pnpm dev` in `examples/demo` and open http://localhost:3000
 2. Type in the editor, turn off wifi, type more, turn wifi back on
 3. Check all text survives the reconnect
@@ -123,8 +126,10 @@ What only the user can do, in two parts:
 
 - [ ] 📌 is one line naming the goal
 - [ ] Status matches: 🟢 done, 🟠 plan agreed, 🔴 no plan yet
+- [ ] Exact headers: `**Status:**`, `**Done**`, `**Next steps**`, `**Your turn** 👀`
+- [ ] Every Done bullet starts with ✅
 - [ ] Empty sections left out entirely
-- [ ] `(recommended)` on at least one 👉 option when there are several
-- [ ] 👀 verify steps are a numbered `/tell-me`-style list: exact, one line each, nothing guessed
-- [ ] Questions in 👀 come after the steps and end with `?`
+- [ ] `(recommended)` on at least one Next steps option when there are several
+- [ ] Your turn verify steps are a numbered `/tell-me`-style list: exact, one line each, nothing guessed
+- [ ] Your turn questions come after the steps and end with `?`
 - [ ] Nothing before or after the recap
