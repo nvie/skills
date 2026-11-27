@@ -31,14 +31,35 @@ they recognize it instantly.
 - ... (recommended)
 - ...
 
-**Your turn** 👀
+**Verify yourself (if you want)** 👀
+To verify <the risky change>:
 1. ...
-- ...?
+2. ...
+
+**Needs your decision** 🪓
+- **Q1**: X or Y?
+- **Q2**: ...?
 ```
 
-Output exactly this as rendered markdown (not in a code block) and nothing
-else: no preamble, no closing line. Leave out a section (header included) when
-it has nothing in it. 📌 and the status are always there.
+Output this as rendered markdown (not in a code block) and nothing else: no
+preamble, no closing line.
+
+📌 and the status are always there. Every other section is optional: include
+only the ones that help the user pick up where they left off, and leave the
+rest out, header included. Most recaps need two or three of them, not all
+four. Within a section, the same goes for each bullet. Examples of noise:
+
+- A Done list of trivia (renames, formatting) when one key decision matters
+- Next steps that just repeat what a Needs your decision question already asks
+- A Verify yourself section for a change the tests already cover
+- A second "(recommended)" option nobody would pick
+
+This is not a strict template. If something is super important or super
+helpful for the user to know and doesn't fit the sections above (a warning
+like "Uncommitted changes on a detached HEAD", a deadline, a blocker outside
+the session), add a section of your own for this one recap: a bold header with
+an emoji, like the others. Keep the bar high: the extra section is for what
+the user would regret missing, not a place for leftovers.
 
 ### 📌 Problem
 
@@ -75,17 +96,32 @@ A few short options for the next step. Mark the one(s) you'd do with
 `(recommended)` at the end. If there's only one sensible next step, list just
 that one.
 
-### Your turn 👀
+### Verify yourself (if you want) 👀
 
-What only the user can do, in two parts:
+Only for changes the user should see with their own eyes:
 
-1. **Verify steps**, in `/tell-me` style: a numbered list, one line per step,
-   each starting with an imperative verb. Be exact: bare URLs, menu paths in
-   quotes separated by `>`, commands and values in backticks, copy-pasteable.
-   End with what to check ("check the log shows X"). Never guess a path or
-   URL: mark it `(exact location unknown)` or use a `<placeholder>`.
-2. **Open questions** you need answered, as `-` bullets after the steps, each
-   ending with `?`.
+- **Risky:** passing tests aren't enough (behavior in a real app, a
+  migration, a config or infra change, anything hard to undo)
+- **Non-trivial:** more than a mechanical or obvious edit
+- **Unconfirmed behavior change:** behavior changed in a way you haven't
+  discussed with the user, or they haven't confirmed yet
+- **Made without sign-off:** a change you made without the user's explicit
+  consent or go-ahead
+
+Trivial, agreed-upon changes covered by tests get no section at all.
+
+Lead with `To verify <what>:`, then the steps in `/tell-me` style: a numbered
+list, one line per step, each starting with an imperative verb. Be exact: bare
+URLs, menu paths in quotes separated by `>`, commands and values in backticks,
+copy-pasteable. End with what to check ("check the log shows X"). Never guess a
+path or URL: mark it `(exact location unknown)` or use a `<placeholder>`.
+
+### Needs your decision 🪓
+
+Open questions only the user can answer, numbered `- **Q1**:`, `- **Q2**:`
+and so on, so they can answer with "Q1: X". Phrase each as a choice where
+possible ("Ship the heartbeat fix now or in the next release?"), always ending
+with `?`.
 
 ## Rules
 
@@ -93,7 +129,7 @@ What only the user can do, in two parts:
   when they want more.
 - **From the transcript only.** Don't run tools, re-read files, or check git
   to "refresh" the picture. If the transcript was compacted and something is
-  unclear, say so in Your turn rather than guessing.
+  unclear, ask about it in Needs your decision rather than guessing.
 - **Current state, not history.** If the plan changed halfway, report the
   plan as it stands now. Abandoned approaches only appear in Done as a decision
   ("Dropped the polling approach").
@@ -109,27 +145,41 @@ What only the user can do, in two parts:
 **Done**
 - ✅ Fixed: reconnect now waits for pending ops to flush first
 - ✅ Added a regression test, all tests pass
-- ✅ Decided not to touch the presence heartbeat (same pattern, unlikely to hit)
+- ✅ Left the presence heartbeat alone for now (same pattern, unlikely to hit)
 
 **Next steps**
 - Add a changelog entry (recommended)
-- File a ticket for the heartbeat variant
 
-**Your turn** 👀
+**Verify yourself (if you want)** 👀
+To verify no edits get lost on reconnect:
 1. Run `pnpm dev` in `examples/demo` and open http://localhost:3000
 2. Type in the editor, turn off wifi, type more, turn wifi back on
 3. Check all text survives the reconnect
-- Should the heartbeat fix ship in this release too?
+
+**Needs your decision** 🪓
+- **Q1**: Ship the heartbeat fix in this release, or file a ticket for later?
+```
+
+A recap mid-way through, where only the next step matters:
+
+```
+📌 Replace Jest by Vitest across the monorepo
+
+**Status:** 🟠 Still migrating
+
+**Next steps**
+- Migrate the last two packages, same recipe as the others (recommended)
 ```
 
 ## Checklist
 
 - [ ] 📌 is one line naming the goal
 - [ ] Status matches: 🟢 done, 🟠 plan agreed, 🔴 no plan yet
-- [ ] Exact headers: `**Status:**`, `**Done**`, `**Next steps**`, `**Your turn** 👀`
+- [ ] Standard sections use these exact headers: `**Status:**`, `**Done**`, `**Next steps**`, `**Verify yourself (if you want)** 👀`, `**Needs your decision** 🪓`
 - [ ] Every Done bullet starts with ✅
-- [ ] Empty sections left out entirely
+- [ ] Only the relevant sections and bullets; noise left out
 - [ ] `(recommended)` on at least one Next steps option when there are several
-- [ ] Your turn verify steps are a numbered `/tell-me`-style list: exact, one line each, nothing guessed
-- [ ] Your turn questions come after the steps and end with `?`
+- [ ] Verify yourself section only for risky, non-trivial, unconfirmed, or unapproved changes; leads with `To verify <what>:`
+- [ ] Verify steps are a numbered `/tell-me`-style list: exact, one line each, nothing guessed
+- [ ] Questions only under Needs your decision, as `- **Q1**: X or Y?`
 - [ ] Nothing before or after the recap
