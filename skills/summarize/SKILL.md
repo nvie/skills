@@ -39,10 +39,12 @@ To verify <the risky change>:
 **Needs your decision** 🪓
 - **Q1**: X or Y?
 - **Q2**: ...?
+
+Shall I now <recommended next step>?
 ```
 
 Output this as rendered markdown (not in a code block) and nothing else: no
-preamble, no closing line.
+preamble, no closing line other than the call to action.
 
 📌 and the status are always there. Every other section is optional: include
 only the ones that help the user pick up where they left off, and leave the
@@ -123,6 +125,13 @@ and so on, so they can answer with "Q1: X". Phrase each as a choice where
 possible ("Ship the heartbeat fix now or in the next release?"), always ending
 with `?`.
 
+### Call to action
+
+End with one line offering to do the `(recommended)` next step: "Shall I now
+add the changelog entry?" or "Want me to now start migrating the last two
+packages?". Plain text, no header, no emoji. If there's no recommended next
+step, leave it out.
+
 ## Rules
 
 - **Short.** The whole recap fits in about 15 lines. The user asks follow-ups
@@ -158,6 +167,8 @@ To verify no edits get lost on reconnect:
 
 **Needs your decision** 🪓
 - **Q1**: Ship the heartbeat fix in this release, or file a ticket for later?
+
+Shall I now add the changelog entry?
 ```
 
 A recap mid-way through, where only the next step matters:
@@ -169,6 +180,8 @@ A recap mid-way through, where only the next step matters:
 
 **Next steps**
 - Migrate the last two packages, same recipe as the others (recommended)
+
+Want me to now start migrating the last two packages?
 ```
 
 ## Checklist
@@ -182,4 +195,5 @@ A recap mid-way through, where only the next step matters:
 - [ ] Verify yourself section only for risky, non-trivial, unconfirmed, or unapproved changes; leads with `To verify <what>:`
 - [ ] Verify steps are a numbered `/tell-me`-style list: exact, one line each, nothing guessed
 - [ ] Questions only under Needs your decision, as `- **Q1**: X or Y?`
-- [ ] Nothing before or after the recap
+- [ ] Ends with "Shall I now <recommended step>?" when there is one
+- [ ] Nothing before the recap, nothing after the call to action
