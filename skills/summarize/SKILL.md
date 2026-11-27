@@ -74,6 +74,9 @@ words for it if they named it.
 
 Pick one:
 
+- **🟢 Done**: nothing left to do, no follow-up actions at all.
+- **🟢 Almost done**: only trivial follow-ups left, like committing, pushing,
+  or opening a PR.
 - **🟢 Ready for review**: the work is done; what's left is the user checking
   it.
 - **🟠 Still \<verb\>ing**: the plan is clear and agreed, it "just" needs
@@ -187,7 +190,7 @@ Want me to now start migrating the last two packages?
 ## Checklist
 
 - [ ] 📌 is one line naming the goal
-- [ ] Status matches: 🟢 done, 🟠 plan agreed, 🔴 no plan yet
+- [ ] Status matches: 🟢 Done (nothing left) / Almost done (only commit, push, PR) / Ready for review, 🟠 plan agreed, 🔴 no plan yet
 - [ ] Standard sections use these exact headers: `**Status:**`, `**Done**`, `**Next steps**`, `**Verify yourself (if you want)** 👀`, `**Needs your decision** 🪓`
 - [ ] Every Done bullet starts with ✅
 - [ ] Only the relevant sections and bullets; noise left out
