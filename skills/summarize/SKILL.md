@@ -75,10 +75,15 @@ words for it if they named it.
 Pick one:
 
 - **🟢 Done**: nothing left to do, no follow-up actions at all.
-- **🟢 Almost done**: only trivial follow-ups left, like committing, pushing,
-  or opening a PR.
-- **🟢 Ready for review**: the work is done; what's left is the user checking
+- **🟢 Awaiting review**: there's an open PR for the branch, with no
+  unprocessed feedback on it.
+- **🟢 Ready for review**: no open PR yet, but in our view the branch could be
+  merged into main as it is now. All that's left is opening a PR, or merging
   it.
+- **🟢 Almost done**: only trivial follow-ups left before the branch is ready
+  to merge, like committing, pushing, or adding a changelog entry.
+- **🟠 Processing PR feedback**: there's an open PR with review feedback that
+  still needs addressing.
 - **🟠 Still \<verb\>ing**: the plan is clear and agreed, it "just" needs
   doing. Pick the verb that fits: implementing, debugging, testing, migrating,
   writing...
@@ -87,6 +92,9 @@ Pick one:
 
 Picking between 🟠 and 🔴: is there an agreed plan? Then 🟠, even if no code has
 changed yet. Waiting on a user answer that decides the plan is 🔴.
+
+Whether a PR is open, and what feedback it has, comes from the transcript too:
+don't check GitHub for it.
 
 ### Done
 
@@ -160,7 +168,7 @@ step, leave it out.
 - ✅ Left the presence heartbeat alone for now (same pattern, unlikely to hit)
 
 **Next steps**
-- Add a changelog entry (recommended)
+- Open a PR (recommended)
 
 **Verify yourself (if you want)** 👀
 To verify no edits get lost on reconnect:
@@ -171,7 +179,7 @@ To verify no edits get lost on reconnect:
 **Needs your decision** 🪓
 - **Q1**: Ship the heartbeat fix in this release, or file a ticket for later?
 
-Shall I now add the changelog entry?
+Shall I now open the PR?
 ```
 
 A recap mid-way through, where only the next step matters:
@@ -190,7 +198,7 @@ Want me to now start migrating the last two packages?
 ## Checklist
 
 - [ ] 📌 is one line naming the goal
-- [ ] Status matches: 🟢 Done (nothing left) / Almost done (only commit, push, PR) / Ready for review, 🟠 plan agreed, 🔴 no plan yet
+- [ ] Status matches: 🟢 Done (nothing left) / Awaiting review (open PR) / Ready for review (mergeable, no PR yet) / Almost done (trivial follow-ups before mergeable), 🟠 Processing PR feedback / plan agreed, 🔴 no plan yet
 - [ ] Standard sections use these exact headers: `**Status:**`, `**Done**`, `**Next steps**`, `**Verify yourself (if you want)** 👀`, `**Needs your decision** 🪓`
 - [ ] Every Done bullet starts with ✅
 - [ ] Only the relevant sections and bullets; noise left out
